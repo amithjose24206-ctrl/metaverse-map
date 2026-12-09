@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Metaverse Map</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Full-viewport Three.js WebGL canvas container -->
+    <div id="app"></div>
+
+    <!-- Top-left controls hint, live status badges & quick mode toggles HUD -->
+    <div id="hud">
+      <span>WASD move · Shift sprint · Click look · <b>M</b> map · <b>V</b> camera</span>
+      <span id="net-status" class="offline">Offline</span>
+      <span id="active-region-badge">Region: Central Plaza</span>
+      <button id="toggle-view-btn" type="button">View: 1st Person</button>
+      <button id="toggle-travel-btn" type="button">Travel: Fade</button>
+      <button id="toggle-touch-btn" type="button">Touch UI: Auto</button>
+    </div>
+
+    <!-- Top-right corner minimap widget visible during 3D exploration -->
+    <div id="minimap-box" title="Press M for full map">
+      <canvas id="minimap-canvas" width="160" height="160"></canvas>
+      <div id="minimap-markers"></div>
+      <div id="minimap-player"></div>
+      <span id="minimap-label">MAP [M]</span>
+    </div>
+
+    <!-- Mobile / Touch virtual joystick and look-drag overlay -->
+    <div id="touch-controls" class="hidden">
+      <div id="joystick-zone"></div>
+      <div id="touch-look-zone"></div>
+    </div>
+
+    <!-- Interactive world map overlay (hidden by default) -->
+    <div id="map-panel" class="hidden">
+      <div id="map-container">
+        <div id="map-toolbar">
+          <input id="map-search" type="text" placeholder="Search regions..." autocomplete="off" />
+          <div id="category-filters">
+            <button class="filter-btn active" data-cat="All">All</button>
+            <button class="filter-btn" data-cat="Social">Social</button>
+            <button class="filter-btn" data-cat="Game">Game</button>
+            <button class="filter-btn" data-cat="Shop">Shop</button>
+            <button class="filter-btn" data-cat="Private">Private</button>
+          </div>
+          <button id="map-reset-zoom" title="Reset Zoom & Pan">Reset View</button>
+        </div>
+
+        <div id="map-viewport">
+          <div id="map-wrap">
+            <img id="map-image" alt="World map" />
+            <div id="markers"></div>
+            <div id="player-icon"></div>
+          </div>
+        </div>
+
+        <div id="marker-tooltip" class="hidden">
+          <img id="tt-thumb" alt="Region preview" />
+          <div class="tt-body">
+            <strong id="tt-name"></strong>
+            <span id="tt-meta"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Region details side card -->
+      <aside id="details" class="hidden">
+        <h2 id="d-title"></h2>
+        <p id="d-info"></p>
+        <p id="d-desc"></p>
+        <div class="detail-actions">
+          <button id="d-teleport">Teleport (Fade)</button>
+          <button id="d-fly">Smooth Fly</button>
+          <button id="d-close">Close</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Full-screen fade transition layer for teleports -->
+    <div id="fade"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

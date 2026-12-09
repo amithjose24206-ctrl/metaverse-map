@@ -1,0 +1,46 @@
+[
+  {
+    "id": "plaza",
+    "name": "Central Plaza",
+    "category": "Social",
+    "players": 42,
+    "description": "The main hub where new visitors arrive.",
+    "position": [0, 0, 0],
+    "yaw": 0,
+    "color": "#4fc3f7",
+    "locked": false
+  },
+  {
+    "id": "arena",
+    "name": "Battle Arena",
+    "category": "Game",
+    "players": 18,
+    "description": "Compete in PvP events and tournaments.",
+    "position": [60, 0, -40],
+    "yaw": 90,
+    "color": "#ef5350",
+    "locked": false
+  },
+  {
+    "id": "market",
+    "name": "Night Market",
+    "category": "Shop",
+    "players": 25,
+    "description": "Buy and sell avatar items and art.",
+    "position": [-55, 0, 35],
+    "yaw": 180,
+    "color": "#ffca28",
+    "locked": false
+  },
+  {
+    "id": "vault",
+    "name": "The Vault",
+    "category": "Private",
+    "players": 0,
+    "description": "High-security private chamber — unlocked.",
+    "position": [-40, 0, -60],
+    "yaw": 0,
+    "color": "#9e9e9e",
+    "locked": false
+  }
+]

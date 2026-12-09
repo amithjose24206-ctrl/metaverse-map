@@ -1,0 +1,592 @@
+/* ============================================================================
+   Base Reset & Utilities
+   ============================================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #f5f7fa;
+  background: #0d1117;
+  user-select: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ============================================================================
+   Full-Viewport 3D Canvas Container
+   ============================================================================ */
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+#app canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================================================
+   Top-Left Translucent HUD & Quick Mode Buttons
+   ============================================================================ */
+#hud {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 16;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100vw - 196px);
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(15, 20, 28, 0.72);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.84rem;
+  letter-spacing: 0.01em;
+}
+
+#hud button {
+  background: #fff2;
+  color: #fff;
+  border: 1px solid #fff4;
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  margin-left: 6px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+#hud button:hover {
+  background: #fff3;
+  border-color: #fff7;
+}
+
+#net-status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+#net-status.online {
+  background: rgba(76, 175, 80, 0.25);
+  color: #a5d6a7;
+  border: 1px solid rgba(102, 187, 106, 0.55);
+}
+
+#net-status.offline {
+  background: rgba(255, 193, 7, 0.18);
+  color: #ffe082;
+  border: 1px solid rgba(255, 202, 40, 0.4);
+}
+
+#active-region-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 6px;
+  background: rgba(79, 195, 247, 0.18);
+  color: #b3e5fc;
+  border: 1px solid rgba(79, 195, 247, 0.42);
+}
+
+/* ============================================================================
+   Top-Right Corner Minimap Widget
+   ============================================================================ */
+#minimap-box {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 16;
+  width: 160px;
+  height: 160px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  background: #000a;
+  box-shadow: 0 4px 16px #0006;
+  cursor: pointer;
+}
+
+#minimap-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#minimap-markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.minimap-dot {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid #ffffff;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+#minimap-player {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 11px solid #ffffff;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.9));
+  pointer-events: none;
+  z-index: 5;
+}
+
+#minimap-label {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* ============================================================================
+   Mobile & Touch Controls Overlay
+   ============================================================================ */
+#touch-controls {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+
+#joystick-zone {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  width: 130px;
+  height: 130px;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+#touch-look-zone {
+  position: fixed;
+  top: 60px;
+  right: 0;
+  width: 55vw;
+  height: calc(100vh - 60px);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+/* ============================================================================
+   Centered Map Panel Overlay, Toolbar & Zoomable Viewport
+   ============================================================================ */
+#map-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+  background: rgba(8, 12, 18, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+#map-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  max-width: 100%;
+}
+
+#map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  background: #111d;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid #fff3;
+}
+
+#map-search {
+  width: 170px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 0.85rem;
+  outline: none;
+  user-select: text;
+}
+
+#map-search::placeholder {
+  color: #9cb3c9;
+}
+
+#map-search:focus {
+  border-color: #4fc3f7;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+#category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #dce4ec;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.filter-btn.active {
+  background: #4fc3f7;
+  border-color: #4fc3f7;
+  color: #0b131d;
+  font-weight: 600;
+}
+
+#map-reset-zoom {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f5f7fa;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+#map-reset-zoom:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+#map-viewport {
+  position: relative;
+  width: min(66vh, 66vw);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 2px solid #fff6;
+  border-radius: 8px;
+  cursor: grab;
+  background: #1a2a1e;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+#map-viewport.panning {
+  cursor: grabbing;
+}
+
+#map-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+#map-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+#markers {
+  position: absolute;
+  inset: 0;
+}
+
+/* ============================================================================
+   Region Markers, Labels & Floating Thumbnail Tooltip
+   ============================================================================ */
+.marker {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+  transition: transform 0.15s ease;
+}
+
+.marker:hover {
+  transform: translate(-50%, -50%) scale(1.5);
+  z-index: 5;
+}
+
+.marker span,
+.marker .marker-label {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(12, 16, 22, 0.82);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+#marker-tooltip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 30;
+  background: #111e;
+  color: #ffffff;
+  border: 1px solid #fff4;
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  box-shadow: 0 6px 20px #0009;
+}
+
+#tt-thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid #fff3;
+}
+
+.tt-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+#tt-name {
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+#tt-meta {
+  font-size: 0.78rem;
+  color: #9cb3c9;
+}
+
+/* ============================================================================
+   Triangular Player Position & Heading Icon
+   ============================================================================ */
+#player-icon {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 16px solid #ffffff;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.85));
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* ============================================================================
+   Dark Region Details Side Card & Travel Actions
+   ============================================================================ */
+#details {
+  width: 280px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #141a23;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#details h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #ffffff;
+}
+
+#d-info {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #9cb3c9;
+}
+
+#d-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #dce4ec;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.detail-actions button {
+  flex: 1 1 110px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+#d-teleport {
+  background: #4fc3f7;
+  color: #0b131d;
+}
+
+#d-teleport:hover:not(:disabled) {
+  background: #7cd4fa;
+}
+
+#d-fly {
+  background: #ab47bc;
+  color: #ffffff;
+}
+
+#d-fly:hover:not(:disabled) {
+  background: #ba68c8;
+}
+
+#details button:disabled,
+#d-teleport:disabled,
+#d-fly:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+#d-close {
+  flex-basis: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e6edf3;
+}
+
+#d-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ============================================================================
+   Full-Screen Fade Transition Layer
+   ============================================================================ */
+#fade {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+#fade.on {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ============================================================================
+   Responsive Layout (Mobile & Narrow Viewports <= 768px)
+   ============================================================================ */
+@media (max-width: 768px) {
+  #hud {
+    max-width: calc(100vw - 140px);
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  #hud button {
+    font-size: 11px;
+    padding: 2px 6px;
+    margin-left: 2px;
+  }
+
+  #minimap-box {
+    width: 110px;
+    height: 110px;
+  }
+
+  #map-panel {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 12px;
+    gap: 12px;
+    overflow-y: auto;
+  }
+
+  #map-toolbar {
+    max-width: 92vw;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  #map-search {
+    width: 100%;
+  }
+
+  #map-viewport {
+    width: min(82vw, 52vh);
+  }
+
+  #details {
+    width: min(82vw, 360px);
+    padding: 14px;
+  }
+}
